@@ -1,0 +1,18 @@
+# Render Blueprint: one Docker web service (Django API + built React app).
+# Optional: add a Render Key Value (Redis) instance and set REDIS_URL so every worker
+# shares the route/weather cache.
+services:
+  - type: web
+    name: weather-aware-truck-routing
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: .onrender.com
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: OPEN_METEO_API_KEY
+        sync: false
